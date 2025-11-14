@@ -84,3 +84,57 @@ GET /layers
 parcels
 
 planning_layers
+
+---
+
+## Generated Scaffold
+
+This repository now contains a generated scaffold for backend, frontend and infrastructure.
+
+Structure:
+- `/backend` — Nest-style TypeScript REST API (Prisma + PostGIS scaffolding)
+- `/frontend` — Next.js 14 (App Router) TypeScript app with Mapbox/Tailwind scaffold
+- `/infrastructure` — `docker-compose.yml`, `.env.example` to run Postgres+PostGIS and MinIO
+
+Quick start (development):
+
+1. Copy env files (examples are inside `infrastructure`):
+
+```bash
+cp infrastructure/.env.example .env
+cp infrastructure/.env.example backend/.env
+cp infrastructure/.env.example frontend/.env
+```
+
+2. Start services with Docker Compose:
+
+```bash
+docker compose -f infrastructure/docker-compose.yml up --build
+```
+
+3. Backend: install and run locally (optional):
+
+```bash
+cd backend
+npm install
+npm run dev
+# generate prisma client
+npx prisma generate
+npx prisma migrate dev --name init
+node prisma/seed.js
+```
+
+4. Frontend: install and run locally (optional):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Next steps I can do for you:
+- Run `npm install` in backend/frontend
+- Wire-up JWT middleware and secure endpoints
+- Implement full PostGIS geometry handling and GeoJSON responses
+
+If you want me to continue and implement more details (full controllers, tests, or run containers), tell me which step to take next.
